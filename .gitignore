@@ -1,0 +1,8 @@
+*.sql.gz
+*.dump
+*.csv
+*.xlsx
+*.env
+__pycache__/
+*.pyc
+.DS_Store
