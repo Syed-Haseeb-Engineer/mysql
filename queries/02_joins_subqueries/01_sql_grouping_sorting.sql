@@ -1,0 +1,74 @@
+SHOW TABLES;
+
+-- 1.find top 5 samsung phones with biggest screen size
+SELECT model,screen_size  FROM smartphones WHERE brand_name ='samsung'ORDER BY screen_size  DESC LIMIT 5;
+
+-- 2.sort all the phone with in decending order of number of total cameras
+SELECT model,num_front_cameras + num_rear_cameras AS "total_cameras" FROM smartphones ORDER BY total_cameras DESC;
+
+-- 3.sort data on the basis of ppi in decreasing order
+SElECT ROUND(SQRT(resolution_width * resolution_width + resolution_height *resolution_height )) AS 'ppi' FROM smartphones ORDER BY ppi DESC;
+
+-- 4.find the phone with 2nd largest battery
+SELECT model,battery_capacity  FROM smartphones ORDER BY battery_capacity DESC LIMIT 1,1;
+
+-- 5.find the name and rating of the worst ratted apple phone
+SELECT model,rating FROM smartphones WHERE brand_name = 'apple' ORDER BY rating ASC LIMIT 1;
+
+-- 6.sort phones alphabetically and then on the basis of rating in desc order
+SElECT * FROM smartphones ORDER BY brand_name ASC, rating DESC;
+
+-- 7.sort phones alphabetically and then on the basis of pric in asc order
+SELECT * FROM smartphones ORDER BY brand_name ASC, price ASC;
+
+
+-- **********************************************************************************************************
+
+-- Grouping Data
+-- 1.Group smartphones by brand and get the count, average price, max rating, avg screen size and avg battery capacity 
+SELECT  brand_name,count(*) AS 'num_of_smartphones', ROUND(AVG(price)) AS 'avg_price',ROUND(Max(rating)) AS 'max_rating',ROUND(AVG(screen_size)) AS 'avg_screen_size',ROUND(AVG(battery_capacity)) AS 'avg_battery_capacity' FROM smartphones GROUP BY brand_name;
+
+-- Group by animation on infytq.com
+
+-- 2.Group smartphones by wheather they have an NFC and get the average price and rating
+SELECT  has_nfc,ROUND(AVG(price)) AS 'avg_price', ROUND(AVG(rating)) AS 'avg_rating' FROM smartphones GROUP BY has_nfc;
+
+-- 3.Group smartphones by the extended memory available and get the average price
+SElECT extended_memory_available, ROUND(AVG(price)) AS 'avg_price' FROM smartphones  GROUP BY extended_memory_available;
+
+-- 4.Group smartphones by the brand and processor brand and get the count of models and the average primary camera resolution(rear)
+SELECT brand_name, processor_brand ,count(*) AS 'no_of_models', ROUND(AVG(primary_camera_rear)) AS 'average_primary_camera' FROM smartphones GROUP BY brand_name,processor_brand; 
+
+-- 5.find top 5 most costly phone brands
+SELECT brand_name,ROUND(AVG(price)) AS 'avg_price' FROM smartphones GROUP BY brand_name ORDER BY avg_price DESC LIMIT 5;
+
+-- 6.which brand makes the smallest screen smartphones 
+-- session 33 1:15 hour
+
+-- 7.avg price of 5g phones vs avg price of non 5g phones
+
+-- 8.Group smartphones by the brand, and find the brand with the highest number of models that have both NFC and an IR blaster
+
+-- 9.find all samsung 5g enabled smartphones and find out the avg price for NFC and Non-NFC phones
+
+-- 10.find the phone name,price of the costliest phone
+
+-- **********************************************************************************************************
+
+
+-- Having clause
+-- 1.find the avg rating of smartphone brands which have more than 20 phones
+
+-- 2.find the top 3 brands with the highest avg ram that have a refresh rate of at least 90 Hz and fast charging available and dont consider brands which have less that 10 phones
+
+-- 3.find the avg price of all the brands with avg rating > 70 and num_phones more than 10 among all 5g enabled phones
+
+-- **********************************************************************************************************
+
+-- practice
+-- 1.find the top 5 batsman in IPL
+-- 2.find the 2nd highest 6 hitter in IPL
+-- 3.find virat kohli's performance against all ipl teams
+-- 4.find top 10 batsman with centuries in IPL
+-- 5.find top 10 batsman with  centuries in IPL
+-- 6. find the top 5 batsman with highest strike rate who have played a min of 1000 balls
