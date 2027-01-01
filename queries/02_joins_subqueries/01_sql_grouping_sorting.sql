@@ -43,21 +43,30 @@ SELECT brand_name, processor_brand ,count(*) AS 'no_of_models', ROUND(AVG(primar
 SELECT brand_name,ROUND(AVG(price)) AS 'avg_price' FROM smartphones GROUP BY brand_name ORDER BY avg_price DESC LIMIT 5;
 
 -- 6.which brand makes the smallest screen smartphones 
--- session 33 1:15 hour
+SELECT brand_name, ROUND(AVG(screen_size)) AS 'avg_screen_size' FROM smartphones GROUP BY brand_name ORDER BY avg_screen_size ASC LIMIT 1;
 
 -- 7.avg price of 5g phones vs avg price of non 5g phones
+SELECT has_5g, COUNT(*) AS 'phone_count', ROUND(AVG(price),2) AS 'avg_price' FROM smartphones GROUP BY has_5g ORDER BY has_5g DESC; 
 
 -- 8.Group smartphones by the brand, and find the brand with the highest number of models that have both NFC and an IR blaster
+SELECT brand_name,count(*) AS 'no_of_brand' FROM smartphones WHERE has_ir_blaster='True' AND has_nfc='True' GROUP BY brand_name ORDER BY no_of_brand DESC LIMIT 1;  
 
 -- 9.find all samsung 5g enabled smartphones and find out the avg price for NFC and Non-NFC phones
+SELECT has_nfc, ROUND(AVG(price)) AS 'avg_price' FROM smartphones WHERE brand_name = 'samsung' AND has_5g = 'True' GROUP BY has_nfc;
 
 -- 10.find the phone name,price of the costliest phone
+SELECT model,price FROM smartphones ORDER BY price DESC LIMIT 1;
+
+-- below is complex which is waste of time
+-- SELECT model,MAX(price) AS 'highest_price' FROM smartphones GROUP BY model ORDER BY highest_price DESC LIMIT 1;
 
 -- **********************************************************************************************************
 
 
 -- Having clause
+-- having clause works on group by as same how we use where clause for normal query
 -- 1.find the avg rating of smartphone brands which have more than 20 phones
+SELECT brand_name,count(*) AS 'count', ROUND(AVG(price)) AS 'avg_price' FROM smartphones GROUP BY brand_name HAVING count>=40 ORDER BY avg_price DESC ;
 
 -- 2.find the top 3 brands with the highest avg ram that have a refresh rate of at least 90 Hz and fast charging available and dont consider brands which have less that 10 phones
 
