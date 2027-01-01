@@ -65,12 +65,17 @@ SELECT model,price FROM smartphones ORDER BY price DESC LIMIT 1;
 
 -- Having clause
 -- having clause works on group by as same how we use where clause for normal query
--- 1.find the avg rating of smartphone brands which have more than 20 phones
+
 SELECT brand_name,count(*) AS 'count', ROUND(AVG(price)) AS 'avg_price' FROM smartphones GROUP BY brand_name HAVING count>=40 ORDER BY avg_price DESC ;
 
+-- 1.find the avg rating of smartphone brands which have more than 20 phones
+SELECT brand_name,count(*) AS 'count', ROUND(AVG(rating)) AS 'avg_rating' FROM smartphones GROUP BY brand_name HAVING count>=40 ORDER BY avg_rating DESC ;
+
 -- 2.find the top 3 brands with the highest avg ram that have a refresh rate of at least 90 Hz and fast charging available and dont consider brands which have less that 10 phones
+SELECT brand_name,ROUND(AVG(ram_capacity)) AS 'avg_ram' FROM smartphones WHERE refresh_rate >90 AND fast_charging_available = 1 GROUP BY brand_name HAVING COUNT(*)>10 ORDER BY 'avg_ram' DESC LIMIT 3;
 
 -- 3.find the avg price of all the brands with avg rating > 70 and num_phones more than 10 among all 5g enabled phones
+SELECT brand_name, ROUND(AVG(price)) AS 'avg_price' FROM smartphones WHERE has_5g = 'True' GROUP BY brand_name HAVING AVG(rating)>70 AND COUNT(*)>10;
 
 -- **********************************************************************************************************
 
