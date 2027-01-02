@@ -81,8 +81,18 @@ SELECT brand_name, ROUND(AVG(price)) AS 'avg_price' FROM smartphones WHERE has_5
 
 -- practice
 -- 1.find the top 5 batsman in IPL
+SElECT batter, SUM(batsman_run) AS 'runs' FROM IPL_Ball_by_Ball GROUP BY batter ORDER BY runs DESC LIMIT 5;
+
 -- 2.find the 2nd highest 6 hitter in IPL
+SELECT batter, COUNT(*) AS 'num_sixes' FROM IPL_Ball_by_Ball WHERE batsman_run = 6  GROUP BY batter ORDER BY num_sixes DESC LIMIT 1,1;
+
 -- 3.find virat kohli's performance against all ipl teams
+SELECT batter FROM IPL_Ball_by_Ball WHERE batter = 'V Kohli';
+
 -- 4.find top 10 batsman with centuries in IPL
--- 5.find top 10 batsman with  centuries in IPL
--- 6. find the top 5 batsman with highest strike rate who have played a min of 1000 balls
+SELECT batter, ID, SUM(batsman_run) AS 'score' FROM IPL_Ball_by_Ball GROUP BY batter, ID HAVING score>=100 ORDER BY batter DESC;
+
+-- 5. find the top 5 batsman with highest strike rate who have played a min of 1000 balls
+SELECT batter,SUM(batsman_run), COUNT(batsman_run), ROUND((SUM(batsman_run)/COUNT(batsman_run))*100,2) AS 'sr' FROM IPL_Ball_by_Ball GROUP BY batter HAVING COUNT(batsman_run)>100 ORDER BY sr DESC LIMIT 5;
+
+SELECT COUNT(*) FROM IPL_Ball_by_Ball;
